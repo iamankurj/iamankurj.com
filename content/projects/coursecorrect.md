@@ -52,8 +52,8 @@ warm. Half-precision embeddings halved the vector index (288 → 144 MB) without
 costing ~$60 a month.
 
 **Bounded cost on public AI endpoints.** Anyone can call the chat API, so cost is part of the threat model. Inputs and
-outputs are capped (Gemini's thinking budget included), daily limits apply per user, per network and in total, rate
-limits ran in shadow mode before being enforced, and one setting switches chat off in an emergency.
+outputs are capped (Gemini's thinking budget included), daily limits apply per user, per network and in total, every
+route has a per-minute rate limit, and one setting switches chat off in an emergency.
 
 **Search that finds things, with a bounded cost.** Keyword and semantic results are merged with reciprocal rank fusion,
 typos are corrected against the catalogue's own vocabulary, and a weighted rating stops a single 5-star review from
@@ -64,8 +64,8 @@ live in November 2026 on default settings. Next: tuning it with an evaluation ha
 grades results with an LLM judge checked against my own blind ratings.
 
 **Open-sourcing a production system.** I scrubbed the git history first and keep deploy values in a private ops repo
-that holds secret names, never values. CI runs the build, tests and a secret scan over the full history. Releases go to
-a revision with no traffic, get checked, then take traffic.
+that holds secret names, never values. CI runs the build, tests and a secret scan over the full history. Every release
+is a new revision, so rolling back is one command.
 
 ## How I work
 
