@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9cfcc"/>
+    </marker>
+    <marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3fae8c"/>
+    </marker>
+    <style>
+      .box { fill: #0f1a17; stroke: #2f6f5c; stroke-width: 1.5; }
+      .ttl { fill: #ffffff; font: 600 21px Helvetica, Arial, sans-serif; }
+      .sub { fill: #b9c2bf; font: 15px Helvetica, Arial, sans-serif; }
+      .lbl { fill: #8fd3bd; font: 13px Helvetica, Arial, sans-serif; }
+      .zone { fill: none; stroke: #2f6f5c; stroke-width: 1.2; stroke-dasharray: 6 5; }
+      .zl { fill: #8fd3bd; font: 13px Helvetica, Arial, sans-serif; letter-spacing: 0.5px; }
+      .ln { stroke: #c9cfcc; stroke-width: 1.6; fill: none; }
+      .tl { stroke: #3fae8c; stroke-width: 1.6; fill: none; stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="720" fill="#000000"/>
+
+  <!-- Ingestion column -->
+  <rect class="box" x="60" y="28" width="400" height="72" rx="6"/>
+  <text class="ttl" x="260" y="58" text-anchor="middle">Providers</text>
+  <text class="sub" x="260" y="83" text-anchor="middle">Coursera · edX · Udemy · Pluralsight · DataCamp</text>
+
+  <rect class="box" x="60" y="128" width="400" height="72" rx="6"/>
+  <text class="ttl" x="260" y="158" text-anchor="middle">Job 1: HTML collection</text>
+  <text class="sub" x="260" y="183" text-anchor="middle">Cloud Run job · Crawlee + Playwright</text>
+
+  <rect class="box" x="60" y="228" width="400" height="72" rx="6"/>
+  <text class="ttl" x="260" y="258" text-anchor="middle">Cloud Storage</text>
+  <text class="sub" x="260" y="283" text-anchor="middle">raw HTML archive, re-extractable</text>
+
+  <rect class="box" x="60" y="328" width="400" height="72" rx="6"/>
+  <text class="ttl" x="260" y="358" text-anchor="middle">Job 2: AI extraction &amp; insights</text>
+  <text class="sub" x="260" y="383" text-anchor="middle">Gemini · embeddings · O*NET / BLS career data</text>
+
+  <path class="ln" d="M260,100 V126" marker-end="url(#a)"/>
+  <path class="ln" d="M260,200 V226" marker-end="url(#a)"/>
+  <path class="ln" d="M260,300 V326" marker-end="url(#a)"/>
+  <path class="ln" d="M260,400 V486" marker-end="url(#a)"/>
+
+  <!-- Private network + database -->
+  <rect class="zone" x="40" y="450" width="700" height="236" rx="10"/>
+  <text class="zl" x="722" y="473" text-anchor="end">PRIVATE NETWORK · NO PUBLIC IP</text>
+  <rect class="box" x="60" y="488" width="660" height="178" rx="6"/>
+  <text class="ttl" x="390" y="526" text-anchor="middle">Postgres 18 on a free-tier e2-micro (1 GB)</text>
+  <rect class="box" x="84" y="546" width="612" height="44" rx="5"/>
+  <text class="sub" x="390" y="574" text-anchor="middle">~74k resources · full-text search · pgvector (halfvec) · pg_trgm</text>
+  <rect class="box" x="84" y="604" width="612" height="44" rx="5"/>
+  <text class="sub" x="390" y="632" text-anchor="middle">nightly backups · weekly snapshots · weekly patch window</text>
+
+  <!-- Serving -->
+  <rect class="box" x="790" y="28" width="220" height="60" rx="30"/>
+  <text class="ttl" x="900" y="65" text-anchor="middle">Learners</text>
+
+  <rect class="box" x="790" y="128" width="220" height="80" rx="6"/>
+  <text class="ttl" x="900" y="161" text-anchor="middle">Next.js UI</text>
+  <text class="sub" x="900" y="186" text-anchor="middle">Cloud Run · SSR · MUI</text>
+
+  <rect class="box" x="1050" y="128" width="190" height="80" rx="6"/>
+  <text class="ttl" x="1145" y="161" text-anchor="middle">Firebase Auth</text>
+  <text class="sub" x="1145" y="186" text-anchor="middle">sign-in; API verifies</text>
+
+  <rect class="box" x="790" y="300" width="220" height="132" rx="6"/>
+  <text class="ttl" x="900" y="332" text-anchor="middle">Hono API</text>
+  <text class="sub" x="900" y="357" text-anchor="middle">Cloud Run</text>
+  <text class="sub" x="900" y="379" text-anchor="middle">search · chat (SSE)</text>
+  <text class="sub" x="900" y="401" text-anchor="middle">rate limits · daily caps</text>
+  <text class="sub" x="900" y="421" text-anchor="middle">emergency chat switch</text>
+
+  <rect class="box" x="1050" y="326" width="190" height="80" rx="6"/>
+  <text class="ttl" x="1145" y="359" text-anchor="middle">Vertex AI</text>
+  <text class="sub" x="1145" y="384" text-anchor="middle">Gemini · embeddings</text>
+
+  <path class="ln" d="M900,88 V126" marker-end="url(#a)"/>
+  <path class="ln" d="M1010,168 H1048" marker-end="url(#a)"/>
+  <path class="ln" d="M900,208 V298" marker-end="url(#a)"/>
+  <text class="lbl" x="912" y="250">trusted relay (SSR)</text>
+  <text class="lbl" x="912" y="268">+ browser calls</text>
+  <path class="ln" d="M1010,366 H1048" marker-end="url(#a)"/>
+  <path class="tl" d="M900,432 V577 H722" marker-end="url(#t)"/>
+  <text class="lbl" x="912" y="505">private IP</text>
+  <text class="lbl" x="912" y="523">(Direct VPC egress)</text>
+</svg>
