@@ -9,5 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     publishedAt: project.metadata.publishedAt,
   }));
 
-  return buildSitemapEntries(projects);
+  const posts = getCollection("writing").map((post) => ({
+    slug: post.slug,
+    publishedAt: post.metadata.publishedAt,
+    updatedAt: post.metadata.updatedAt,
+    tags: post.metadata.tags,
+  }));
+
+  return buildSitemapEntries(projects, { posts });
 }

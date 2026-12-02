@@ -17,12 +17,32 @@ describe("buildSitemapEntries", () => {
       baseURL,
       `${baseURL}${meta.experience.path}`,
       `${baseURL}${meta.projects.path}`,
+      `${baseURL}${meta.writing.path}`,
       `${baseURL}/tech/projects/coursecorrect`,
       `${baseURL}/tech/projects/iamankurj-com`,
     ]);
     expect(entries[0].lastModified).toBe("2026-09-10");
-    expect(entries[3].lastModified).toBe("2024-01-15");
-    expect(entries[4].lastModified).toBe("2026-09-10");
+    expect(entries[4].lastModified).toBe("2024-01-15");
+    expect(entries[5].lastModified).toBe("2026-09-10");
+  });
+
+  it("adds post URLs and one URL per distinct tag", () => {
+    const entries = buildSitemapEntries([], {
+      lastModified: "2026-09-10",
+      posts: [
+        { slug: "p1", publishedAt: "2026-01-01", updatedAt: "2026-02-01", tags: ["engineering", "postgres"] },
+        { slug: "p2", publishedAt: "2026-03-01", tags: ["engineering"] },
+      ],
+    });
+
+    expect(entries.slice(4).map((entry) => entry.url)).toEqual([
+      `${baseURL}/writing/p1`,
+      `${baseURL}/writing/p2`,
+      `${baseURL}/writing/tags/engineering`,
+      `${baseURL}/writing/tags/postgres`,
+    ]);
+    expect(entries[4].lastModified).toBe("2026-02-01");
+    expect(entries[5].lastModified).toBe("2026-03-01");
   });
 });
 

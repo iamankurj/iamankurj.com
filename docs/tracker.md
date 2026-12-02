@@ -19,6 +19,17 @@
   - [x] If it says not on Google, click Request indexing.
   - [ ] Repeat for important URLs (/tech/projects, /tech/experience, key project pages). (not needed)
   - [x] Optional: Sitemaps → submit https://iamankurj.com/sitemap.xml (only if that file exists and is live).
+- [~] Add a blog (`/writing`), branch `feat/writing` (started 2026-12-01)
+  - [x] `content/writing/*.md` collection: title, summary, publishedAt, updatedAt?, tags (kebab-case, ≥1), project?, image?, draft
+  - [x] `/writing` index (tags + RSS link), `/writing/[slug]` (canonical URL, BlogPosting schema, "Part of the … case study" link), `/writing/tags/[tag]`
+  - [x] RSS feed at `/writing/feed.xml` (summaries only, so readers click through to the canonical page)
+  - [x] Sitemap: posts and tag pages; header nav: Writing
+  - [x] Project pages list posts with `project: <slug>` under "Deep dives"
+  - [x] Tests (loader, helpers, feed, sitemap, nav); build passes with and without posts
+  - [ ] Visual check in light and dark mode (`npm run dev`), incl. phone width
+  - [x] Removed the empty `fitness` / `finance` collections; those posts go in `writing` with tags (as `prd.md` §3.1 plans)
+  - [ ] When the first finance / fitness post exists: add them to the `/writing` description (`src/resources/writing.ts`, `meta.writing` in `seo.js`)
+  - [ ] Merge when the first post is ready (an empty Writing page shouldn't go live)
 - [ ] Replace WhatsApp image with Google SERP image
   - [ ] Open Google in an incognito window (less personalized).
   - [ ] Search something specific, e.g. site:iamankurj.com or "Ankur Jain" Product Engineer.

@@ -54,3 +54,13 @@ describe("heroCtas", () => {
     expect(heroCtas[1].href).toBe("/tech/experience");
   });
 });
+
+describe("Writing nav item", () => {
+  it("selects Writing on /writing and nested paths", () => {
+    const href = headerNav.primary[2].href;
+    expect(href).toBe("/writing");
+    expect(isHeaderPathSelected("/writing/some-post", href)).toBe(true);
+    expect(isHeaderPathSelected("/writing/tags/engineering", href)).toBe(true);
+    expect(isHeaderPathSelected("/tech/projects", href)).toBe(false);
+  });
+});

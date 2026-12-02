@@ -31,6 +31,14 @@ const meta = {
     image: defaultOgImage,
     robots: "index,follow",
   },
+  writing: {
+    path: "/writing",
+    title: "Writing | Ankur Jain",
+    description:
+      "Engineering deep dives by Ankur Jain: system design, cost, search and building with AI, with the measurements behind each decision.",
+    image: defaultOgImage,
+    robots: "index,follow",
+  },
 };
 
 // default schema data

@@ -15,6 +15,11 @@ export const headerNav = {
       label: "Projects",
       prefixIcon: "rocket",
     },
+    {
+      href: "/writing",
+      label: "Writing",
+      prefixIcon: "document",
+    },
   ],
   external: {
     href: "https://gaayak.org",

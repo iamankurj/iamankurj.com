@@ -1,5 +1,6 @@
 import {
   Column,
+  Heading,
   HeadingLink,
   Meta,
   Row,
@@ -13,6 +14,7 @@ import { notFound } from "next/navigation";
 import { MarkdownBody } from "@/components/markdown/MarkdownBody";
 import { slugifyHeadingText } from "@/components/markdown/markdownLink";
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
+import { PostList, toPostListItem } from "@/components/writing/PostList";
 import { getCollection, getEntry } from "@/lib/content/load";
 import {
   PROJECTS_BASE_PATH,
@@ -21,6 +23,7 @@ import {
   projectsPageContent,
 } from "@/resources/projects";
 import { baseURL, meta } from "@/resources/seo";
+import { postsForProject } from "@/resources/writing";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -66,6 +69,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const path = projectPath(project.slug);
   const images = project.metadata.images;
   const image = images[0] || meta.projects.image;
+  const deepDives = postsForProject(getCollection("writing"), project.slug);
 
   return (
     <Column fillWidth horizontal="center">
@@ -129,6 +133,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <Column as="article" maxWidth="s" fillWidth>
           <MarkdownBody body={project.body} />
         </Column>
+
+        {deepDives.length > 0 ? (
+          <Column as="section" maxWidth="s" gap="24" fillWidth>
+            <Heading as="h2" variant="heading-strong-xl" id="deep-dives">
+              Deep dives
+            </Heading>
+            <PostList posts={deepDives.map(toPostListItem)} headingAs="h3" />
+          </Column>
+        ) : null}
       </Column>
     </Column>
   );
