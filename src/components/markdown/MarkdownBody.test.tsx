@@ -111,4 +111,17 @@ Visible prose.
     expect(screen.getByTestId("once-heading")).toHaveTextContent("Overview");
     expect(screen.getByText("Visible prose.")).toBeTruthy();
   });
+
+  it("treats single tildes as text but keeps ~~double~~ strikethrough", () => {
+    const { container } = render(
+      <MarkdownBody
+        body={"A catalogue of ~74,000 courses, from an average of **~$116 a month** to ~$13, then ~~gone~~."}
+      />,
+    );
+
+    expect(container.querySelectorAll("del")).toHaveLength(1);
+    expect(container.querySelector("del")).toHaveTextContent("gone");
+    expect(container.querySelector("strong")).toHaveTextContent("~$116 a month");
+    expect(container).toHaveTextContent("A catalogue of ~74,000 courses");
+  });
 });

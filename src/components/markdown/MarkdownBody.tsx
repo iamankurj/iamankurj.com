@@ -17,7 +17,11 @@ type MarkdownBodyProps = {
  */
 export function MarkdownBody({ body }: MarkdownBodyProps) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+    <ReactMarkdown
+      // singleTilde: false — "~$116 to ~$13" means "about", not strikethrough. `~~x~~` still strikes.
+      remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
+      components={markdownComponents}
+    >
       {stripHtmlComments(body)}
     </ReactMarkdown>
   );
