@@ -17,7 +17,7 @@ describe("getCollection", () => {
 
   it("returns [] when the collection directory is missing", () => {
     expect(
-      getCollection("finance", { cwd: fixturesCwd, includeDrafts: true }),
+      getCollection("writing", { cwd: invalidLinksCwd, includeDrafts: true }),
     ).toEqual([]);
   });
 

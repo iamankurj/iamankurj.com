@@ -5,7 +5,9 @@ import matter from "gray-matter";
 import { assertMarkdownLinksAllowed } from "./lintMarkdownLinks";
 import { collectionDir, type ContentCollection } from "./paths";
 import {
+  parsePostFrontmatter,
   parseProjectFrontmatter,
+  type PostFrontmatter,
   type ProjectFrontmatter,
 } from "./schemas";
 
@@ -25,7 +27,18 @@ export type LoadOptions = {
   includeDrafts?: boolean;
 };
 
-type ProjectEntry = ContentEntry<ProjectFrontmatter>;
+/** Frontmatter type per collection; collections without a schema are `never`. */
+export type CollectionMetadata<C extends ContentCollection> = C extends "projects"
+  ? ProjectFrontmatter
+  : C extends "writing"
+    ? PostFrontmatter
+    : never;
+
+export type CollectionEntry<C extends ContentCollection> = ContentEntry<
+  CollectionMetadata<C>
+>;
+
+type AnyEntry = ContentEntry<ProjectFrontmatter | PostFrontmatter>;
 
 function includeDrafts(options?: LoadOptions): boolean {
   return options?.includeDrafts ?? process.env.NODE_ENV !== "production";
@@ -34,10 +47,12 @@ function includeDrafts(options?: LoadOptions): boolean {
 function parseMetadata(
   collection: ContentCollection,
   data: unknown,
-): ProjectFrontmatter {
+): ProjectFrontmatter | PostFrontmatter {
   switch (collection) {
     case "projects":
       return parseProjectFrontmatter(data);
+    case "writing":
+      return parsePostFrontmatter(data);
     default:
       throw new Error(
         `No frontmatter schema registered for collection "${collection}"`,
@@ -59,7 +74,7 @@ function listMarkdownFiles(dir: string): string[] {
 function readMarkdownEntry(
   collection: ContentCollection,
   filePath: string,
-): ProjectEntry {
+): AnyEntry {
   const raw = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(raw);
   const slug = path.basename(filePath, path.extname(filePath));
@@ -90,7 +105,10 @@ function readMarkdownEntry(
   }
 }
 
-function byProjectListOrder(a: ProjectEntry, b: ProjectEntry): number {
+function byProjectListOrder(
+  a: ContentEntry<ProjectFrontmatter>,
+  b: ContentEntry<ProjectFrontmatter>,
+): number {
   const byOrder = a.metadata.order - b.metadata.order;
   if (byOrder !== 0) {
     return byOrder;
@@ -104,33 +122,55 @@ function byProjectListOrder(a: ProjectEntry, b: ProjectEntry): number {
   return a.slug.localeCompare(b.slug);
 }
 
+/** Newest first; slug breaks ties so the order is stable. */
+function byPostListOrder(
+  a: ContentEntry<PostFrontmatter>,
+  b: ContentEntry<PostFrontmatter>,
+): number {
+  const byDate = b.metadata.publishedAt.localeCompare(a.metadata.publishedAt);
+  return byDate !== 0 ? byDate : a.slug.localeCompare(b.slug);
+}
+
+function sortEntries(collection: ContentCollection, entries: AnyEntry[]) {
+  if (collection === "projects") {
+    return (entries as ContentEntry<ProjectFrontmatter>[]).sort(
+      byProjectListOrder,
+    );
+  }
+  if (collection === "writing") {
+    return (entries as ContentEntry<PostFrontmatter>[]).sort(byPostListOrder);
+  }
+  return entries;
+}
+
 /**
  * Load all markdown entries for a collection.
  * Missing directory → `[]`. Invalid frontmatter → throws (includes file path).
  * Does not call Next.js `notFound()`.
  */
-export function getCollection(
-  collection: ContentCollection,
+export function getCollection<C extends ContentCollection>(
+  collection: C,
   options?: LoadOptions,
-): ProjectEntry[] {
+): CollectionEntry<C>[] {
   const dir = collectionDir(collection, options?.cwd);
   const allowDrafts = includeDrafts(options);
 
-  return listMarkdownFiles(dir)
+  const entries = listMarkdownFiles(dir)
     .map((file) => readMarkdownEntry(collection, path.join(dir, file)))
-    .filter((entry) => allowDrafts || !entry.metadata.draft)
-    .sort(byProjectListOrder);
+    .filter((entry) => allowDrafts || !entry.metadata.draft);
+
+  return sortEntries(collection, entries) as CollectionEntry<C>[];
 }
 
 /**
  * Load one entry by slug (filename without `.md`).
  * Missing / filtered draft → `null`. Invalid frontmatter → throws.
  */
-export function getEntry(
-  collection: ContentCollection,
+export function getEntry<C extends ContentCollection>(
+  collection: C,
   slug: string,
   options?: LoadOptions,
-): ProjectEntry | null {
+): CollectionEntry<C> | null {
   const filePath = path.join(
     collectionDir(collection, options?.cwd),
     `${slug}.md`,
@@ -146,5 +186,5 @@ export function getEntry(
     return null;
   }
 
-  return entry;
+  return entry as CollectionEntry<C>;
 }

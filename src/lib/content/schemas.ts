@@ -31,3 +31,33 @@ export type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
 export function parseProjectFrontmatter(data: unknown): ProjectFrontmatter {
   return projectFrontmatterSchema.parse(data);
 }
+
+/** Lowercase kebab-case slug (`engineering`, `postgres`, `coursecorrect`). */
+const slugSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase kebab-case");
+
+/**
+ * Frontmatter contract for `content/writing/*.md` (blog posts).
+ * Tags drive `/writing/tags/<tag>`; `project` links a post to a case study.
+ */
+export const postFrontmatterSchema = z.object({
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  publishedAt: z.iso.date(),
+  /** Set when a post is materially revised after publishing. */
+  updatedAt: z.iso.date().optional(),
+  tags: z.array(slugSchema).min(1),
+  /** Slug of a `content/projects` entry this post belongs to. */
+  project: slugSchema.optional(),
+  /** Optional cover / social image (public path or URL). */
+  image: z.string().min(1).optional(),
+  draft: z.boolean().default(false),
+});
+
+export type PostFrontmatter = z.infer<typeof postFrontmatterSchema>;
+
+/** Parse raw gray-matter `data`; throws ZodError on invalid frontmatter. */
+export function parsePostFrontmatter(data: unknown): PostFrontmatter {
+  return postFrontmatterSchema.parse(data);
+}

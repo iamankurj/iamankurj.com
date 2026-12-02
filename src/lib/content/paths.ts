@@ -5,9 +5,9 @@ export const CONTENT_DIR = "content";
 
 /**
  * Named collections under `content/`.
- * URL routes (`/tech/projects`, `/fitness`, …) are separate from these folder names.
+ * URL routes (`/tech/projects`, `/writing`, …) are separate from these folder names.
  */
-export const CONTENT_COLLECTIONS = ["projects", "fitness", "finance"] as const;
+export const CONTENT_COLLECTIONS = ["projects", "writing"] as const;
 
 export type ContentCollection = (typeof CONTENT_COLLECTIONS)[number];
 

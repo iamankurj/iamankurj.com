@@ -169,7 +169,7 @@ function MarkdownTd({ children }: { children?: ReactNode }) {
 }
 
 /**
- * Tag → Once UI map for project / future fitness & finance markdown bodies.
+ * Tag → Once UI map for project and writing markdown bodies.
  * Keep this file UI-kit specific; do not put collection/fs logic here.
  */
 export const markdownComponents: Components = {
