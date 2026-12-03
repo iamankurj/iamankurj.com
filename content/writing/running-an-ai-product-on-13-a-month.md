@@ -4,7 +4,7 @@ summary: "How I took CourseCorrect's GCP bill from ~$116 to ~$13 a month: readin
 publishedAt: "2026-12-02"
 tags: ["engineering", "cost", "postgres", "gcp", "ai"]
 project: "coursecorrect"
-draft: true
+draft: false
 ---
 
 [CourseCorrect](https://coursecorrect.fyi) is a course-discovery product: a catalogue of ~74,000 courses with hybrid
