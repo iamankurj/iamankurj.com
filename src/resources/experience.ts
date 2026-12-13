@@ -352,7 +352,7 @@ export const experienceContent = {
         startDate: "Aug 2017",
         endDate: "Apr 2019",
         roleFocus: "Enterprise Data Warehousing & Regulatory Compliance",
-        tags: ["Java 8", "IBM DB2", "Sybase", "Scala"],
+        tags: ["Java 8", "IBM DB2", "Sybase"],
         state: "default",
         achievements: [
           {
