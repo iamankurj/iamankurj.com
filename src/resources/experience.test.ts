@@ -12,8 +12,8 @@ describe("experienceContent", () => {
     expect(experienceContent.hero).toEqual({
       title: "Experience",
       subheadline:
-        "10+ years building resilient microservices, high-scale backend architectures, and user-facing products.",
-      lead: "Senior Product & Backend Engineer with a proven track record of leading mission-critical initiatives at high-growth enterprise SaaS platforms (Flybits) and big tech (Meta, Morgan Stanley, Credit Suisse).",
+        "10+ years building high-scale backends and user-facing products, from messaging for 900M+ users at Meta to an AI product I built and run end to end.",
+      lead: "Senior product & backend engineer across big tech (Meta, Morgan Stanley, Credit Suisse), enterprise SaaS (Flybits) and a startup I co-founded (CourseCorrect), where I build with AI coding agents and own everything from hybrid search and the AI assistant to production operations.",
     });
   });
 
@@ -21,9 +21,9 @@ describe("experienceContent", () => {
     expect(experienceContent.metrics.items).toHaveLength(4);
     expect(experienceContent.metrics.items.map((item) => item.value)).toEqual([
       "900M+",
-      "4+",
+      "5+",
       "98%",
-      "0",
+      "~89%",
     ]);
     expect(experienceContent.metrics.items[0].label).toBe("Users");
     expect(experienceContent.metrics.items[0].description).toContain(
@@ -31,7 +31,7 @@ describe("experienceContent", () => {
     );
     expect(experienceContent.metrics.items[2].label).toBe("Manual Savings");
     expect(experienceContent.metrics.items[3].description).toContain(
-      "zero post-release QA bugs",
+      "~$116 to ~$13 a month",
     );
   });
 
@@ -70,7 +70,7 @@ describe("experienceContent", () => {
       startDate: "Apr 2023",
       endDate: "Dec 2025",
       roleFocus: "Engineering Leadership, Architecture & Client Delivery",
-      tags: ["GoLang", "Microservices", "System Design", "UI/UX Strategy"],
+      tags: ["Go", "Microservices", "System Design", "UI/UX Strategy"],
       state: "default",
     });
     expect(experiences[1].achievements).toHaveLength(5);

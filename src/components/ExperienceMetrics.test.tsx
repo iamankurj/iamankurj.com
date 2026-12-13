@@ -26,12 +26,12 @@ describe("ExperienceMetrics", () => {
 
     expect(screen.getByText("900M+")).toBeInTheDocument();
     expect(screen.getByText("Users")).toBeInTheDocument();
-    expect(screen.getByText("4+")).toBeInTheDocument();
-    expect(screen.getByText("Yrs GoLang")).toBeInTheDocument();
+    expect(screen.getByText("5+")).toBeInTheDocument();
+    expect(screen.getByText("Years of Go")).toBeInTheDocument();
     expect(screen.getByText("98%")).toBeInTheDocument();
     expect(screen.getByText("Manual Savings")).toBeInTheDocument();
-    expect(screen.getByText("0")).toBeInTheDocument();
-    expect(screen.getByText("QA Bugs")).toBeInTheDocument();
+    expect(screen.getByText("~89%")).toBeInTheDocument();
+    expect(screen.getByText("Cloud Spend Cut")).toBeInTheDocument();
     expect(
       screen.getByText(/Messenger & Instagram Direct/),
     ).toBeInTheDocument();

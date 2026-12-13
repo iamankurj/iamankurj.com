@@ -86,10 +86,10 @@ describe("ExperienceWork", () => {
     expect(
       screen.getByText("Engineering Leadership, Architecture & Client Delivery"),
     ).toBeInTheDocument();
-    expect(screen.getAllByText("GoLang").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Go").length).toBeGreaterThan(0);
     expect(screen.getByText(/Flow Visualizer/)).toBeInTheDocument();
     expect(
-      screen.getByText("Server Engineer (Well-Being Engineering), Meta"),
+      screen.getByText("Software Engineer (Server - Well-Being Org), Meta"),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Live product" })).toHaveAttribute(
       "href",

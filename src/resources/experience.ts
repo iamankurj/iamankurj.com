@@ -74,8 +74,8 @@ export const experienceContent = {
   hero: {
     title: "Experience",
     subheadline:
-      "10+ years building resilient microservices, high-scale backend architectures, and user-facing products.",
-    lead: "Senior Product & Backend Engineer with a proven track record of leading mission-critical initiatives at high-growth enterprise SaaS platforms (Flybits) and big tech (Meta, Morgan Stanley, Credit Suisse).",
+      "10+ years building high-scale backends and user-facing products, from messaging for 900M+ users at Meta to an AI product I built and run end to end.",
+    lead: "Senior product & backend engineer across big tech (Meta, Morgan Stanley, Credit Suisse), enterprise SaaS (Flybits) and a startup I co-founded (CourseCorrect), where I build with AI coding agents and own everything from hybrid search and the AI assistant to production operations.",
   },
   metrics: {
     items: [
@@ -86,10 +86,10 @@ export const experienceContent = {
           "Developed features impacting over 900M users across Messenger & Instagram Direct at Meta.",
       },
       {
-        value: "4+",
-        label: "Yrs GoLang",
+        value: "5+",
+        label: "Years of Go",
         description:
-          "Built and maintained distributed microservices in Go, Postgres, AWS, and Kubernetes.",
+          "Built and maintained distributed microservices at Flybits in Go, PostgreSQL, AWS and Kubernetes.",
       },
       {
         value: "98%",
@@ -98,10 +98,10 @@ export const experienceContent = {
           "Architected dynamic campaign lifecycle automation at Flybits for enterprise clients.",
       },
       {
-        value: "0",
-        label: "QA Bugs",
+        value: "~89%",
+        label: "Cloud Spend Cut",
         description:
-          "Delivered end-to-end encryption workflows at Meta with 100% critical path coverage and zero post-release QA bugs.",
+          "Took CourseCorrect's GCP bill from ~$116 to ~$13 a month by benchmarking and moving Postgres to a free-tier VM, with no feature removed.",
       },
     ] satisfies ImpactMetric[],
   },
@@ -200,7 +200,7 @@ export const experienceContent = {
         startDate: "Apr 2023",
         endDate: "Dec 2025",
         roleFocus: "Engineering Leadership, Architecture & Client Delivery",
-        tags: ["GoLang", "Microservices", "System Design", "UI/UX Strategy"],
+        tags: ["Go", "Microservices", "System Design", "UI/UX Strategy"],
         state: "default",
         achievements: [
           {
@@ -248,7 +248,7 @@ export const experienceContent = {
       },
       {
         company: "Meta",
-        role: "Server Engineer (Well-Being Engineering)",
+        role: "Software Engineer (Server - Well-Being Org)",
         startDate: "Feb 2022",
         endDate: "May 2023",
         roleFocus: "Security, Scale & Privacy Infrastructure",
@@ -299,7 +299,7 @@ export const experienceContent = {
         startDate: "May 2019",
         endDate: "Jan 2022",
         roleFocus: "Distributed Backend & Data Lifecycles",
-        tags: ["GoLang", "PostgreSQL", "MongoDB", "AWS", "Kubernetes", "Docker",],
+        tags: ["Go", "PostgreSQL", "MongoDB", "AWS", "Kubernetes", "Docker",],
         state: "default",
         achievements: [
           {
@@ -377,7 +377,7 @@ export const experienceContent = {
         startDate: "Jul 2015",
         endDate: "Jul 2017",
         roleFocus: "Enterprise Full-Stack Applications",
-        tags: ["Java 8", "Spring Boot", "JavaScript (ExtJS 6)", "MongoDB", "C#.NET",],
+        tags: ["Java 8", "Spring Boot", "JavaScript (ExtJS 6)", "MongoDB", "C#/.NET",],
         state: "default",
         achievements: [
           {
@@ -392,7 +392,7 @@ export const experienceContent = {
             segments: [
               { text: "Trade Management:", strong: true },
               {
-                text: " Maintained and enhanced the Front Office Cash Sourcing (FOCash) system using C#.NET, VBA, and Java.",
+                text: " Maintained and enhanced the Front Office Cash Sourcing (FOCash) system using C#/.NET, VBA, and Java.",
               },
             ],
           },

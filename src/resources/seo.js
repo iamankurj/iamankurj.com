@@ -19,7 +19,7 @@ const meta = {
     path: "/tech/experience",
     title: "Experience | Ankur Jain",
     description:
-      "Career history of Ankur Jain: Senior Product & Backend Engineer with 10+ years building resilient microservices and high-scale systems at Flybits, Meta, Morgan Stanley, and Credit Suisse.",
+      "Career history of Ankur Jain, senior product & backend engineer: 10+ years at Meta, Flybits, Morgan Stanley and Credit Suisse, and co-founder and CTO of the AI product CourseCorrect.",
     image: defaultOgImage,
     robots: "index,follow",
   },
