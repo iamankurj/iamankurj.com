@@ -114,7 +114,7 @@ export const experienceContent = {
         startDate: "June 2025",
         endDate: "Present",
         roleFocus: "Full-Stack Architecture, AI Search Systems & Product Ownership",
-        tags: ["Typescript", "Node.js", "Next.js", "PostgreSQL", "pgvector", "tsvector", "GCP", "Vertex AI", "Docker"],
+        tags: ["TypeScript", "Next.js", "React", "Hono", "Node.js", "PostgreSQL", "pgvector", "Gemini / Vertex AI", "GCP"],
         state: "active",
         links: [
           {
@@ -130,25 +130,57 @@ export const experienceContent = {
         achievements: [
           {
             segments: [
-              { text: "Full-Stack Architecture & Strategy:", strong: true },
+              { text: "AI-Native Development:", strong: true },
               {
-                text: " Architected and engineered an AI-powered course discovery platform end-to-end (Next.js 15, Hono, PostgreSQL, Vertex AI), aggregating and normalizing MOOC offerings across major learning platforms (Coursera, edX, Udemy, etc.).",
+                text: " Built and shipped the platform in a stack largely new to me (TypeScript, Next.js and modern React; Node.js only briefly, in a 2015 internship), including my first hybrid search engine and LLM assistant, by directing AI coding agents. I owned the architecture, decisions and acceptance criteria, and required every change to be verifiable: tests against real SQL, benchmarks before decisions, staged rollouts.",
               },
             ],
           },
           {
             segments: [
-              { text: "Hybrid Vector & Keyword Search:", strong: true },
+              { text: "Hybrid Search:", strong: true },
               {
-                text: " Migrated search architecture from MongoDB/Qdrant to PostgreSQL (pgvector + tsvector), slashing infrastructure run costs while enabling hybrid keyword and 768-d vector retrieval.",
+                text: " Replaced MongoDB/Qdrant with PostgreSQL hybrid search: tsvector ranking and HNSW vector retrieval (768-d) fused with reciprocal rank fusion, plus typo correction against the catalogue's own vocabulary (pg_trgm). Golden-query tests run on a deterministic fake embedding model.",
               },
             ],
           },
           {
             segments: [
-              { text: "Automated Data Pipelines:", strong: true },
+              { text: "AI Assistant (\"Cora\") & Privacy:", strong: true },
               {
-                text: " Built scalable crawling and extraction workflows using GCP Cloud Run, Crawlee, Playwright, and Node.js/TypeScript to generate structured course schemas via Gemini AI.",
+                text: " SSE-streaming Gemini 2.5 Flash advisor grounded in pgvector retrieval over ~74k courses. Daily limits per user and per network, with IP addresses stored only as daily keyed hashes (7-day retention); site-wide consent management (GDPR/PIPEDA) with search text redacted from analytics.",
+              },
+            ],
+          },
+          {
+            segments: [
+              { text: "Bounded AI Spend:", strong: true },
+              {
+                text: " The public chat endpoint has hard ceilings per request, per visitor and per day: input caps, a Gemini thinking and output budget, per-route rate limits, and a switch to turn chat off.",
+              },
+            ],
+          },
+          {
+            segments: [
+              { text: "Cost & Infrastructure:", strong: true },
+              {
+                text: " Cut cloud spend ~89% (~$116 to ~$13 a month) by moving from Cloud SQL to self-managed Postgres 18 on a free-tier VM, after benchmarking the real queries on a restored copy of production. Half-precision vectors (halfvec) halved the HNSW index (288 to 144 MB) to fit 1 GB of RAM; private networking, IAP access, tested restores and an automated patch window. Traced a ~$60/month leak to a blog proxy with no timeout through billing SKUs and logs, and contained it the same day.",
+              },
+            ],
+          },
+          {
+            segments: [
+              { text: "Testing & Open Source:", strong: true },
+              {
+                text: " 900+ backend tests run the real SQL (full-text, pgvector, triggers, migrations) in an in-process Postgres, with external AI and auth services faked. Open-sourced the API and frontend after scrubbing the git history, with CI running the tests and a secret scan.",
+              },
+            ],
+          },
+          {
+            segments: [
+              { text: "Data Pipeline:", strong: true },
+              {
+                text: " Two-stage Cloud Run Jobs: Crawlee/Playwright saves each provider page's raw HTML (Coursera, edX, Udemy and more) to Cloud Storage, then Gemini extracts normalized course records, with JSON-LD overrides. Re-runnable without re-scraping.",
               },
             ],
           },
@@ -157,14 +189,6 @@ export const experienceContent = {
               { text: "Full-Stack UI & State Management:", strong: true },
               {
                 text: " Designed a fully responsive Next.js 15 interface featuring a reusable split-view paradigm, real-time shortlist synchronization, stateful bookmark limits, and session-aware chat persistence across routes.",
-              },
-            ],
-          },
-          {
-            segments: [
-              { text: "Conversational RAG Assistant (\"Cora\"):", strong: true },
-              {
-                text: " Developed an SSE-streaming AI assistant using Hono (Node.js framework) and Vertex AI embeddings with catalogue grounding.",
               },
             ],
           },
@@ -252,7 +276,7 @@ export const experienceContent = {
               { text: "Maintained exceptionally high code quality standards: achieved " },
               { text: ">80% overall test coverage", strong: true },
               { text: ", " },
-              { text: "100% significant code path coverage", strong: true },
+              { text: "100% critical path coverage", strong: true },
               { text: ", and " },
               { text: "0 post-release QA bugs", strong: true },
               { text: "." },
