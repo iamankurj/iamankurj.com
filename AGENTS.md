@@ -42,8 +42,10 @@ npm run build   # must pass before pushing: it builds every page
 ### Writing and publishing
 
 - **New articles start with `draft: true`.** Commit as "Draft: <title>", then "Publish: <title>" when Ankur approves.
-- **Every claim must be true and checkable.** Facts about CourseCorrect come from its public code and docs
-  (the `backend-public` and `frontend-public` repos), with real numbers and dates.
+- **Every claim must be true and checkable.** Facts about CourseCorrect come from its code and docs, with real
+  numbers and dates. Some sources are public (the `backend-public` and `frontend-public` repos); others are private
+  and deliberately not named here, so take the full list from Ankur's private agent context. If you can't reach a
+  source, say which claims you couldn't check instead of publishing them.
 - **Career claims match Ankur's current résumé** and the experience page. The résumé is private and not in this
   repo; if your context doesn't say where it is, ask Ankur.
 - Never mention confidential client or contract work beyond what the résumé says.
