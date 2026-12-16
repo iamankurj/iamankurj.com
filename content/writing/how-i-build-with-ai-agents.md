@@ -32,13 +32,12 @@ In short:
 | Anything with credentials or production: deploys, cloud commands, the database | Write the exact command, say where it runs and what to expect, then wait for the output |
 | What gets merged, released or published | Prepare commits and pull requests on a branch |
 
-The split isn't about effort. An example: an agent wrote the migration that switched the catalogue's embeddings to
-half precision. Writing it was the easy part. The migration rewrites the whole table under a lock, so the real
-decisions were when and where it runs: on the new database server, after the restore and before traffic moved to it,
-so no visitor's request waited on the lock
-([D1](https://github.com/coursecorrectfyi/backend-public/blob/main/docs/search-decisions.md#d1-halfvec-before-the-search-work)).
-I reviewed it, ran it myself and checked the result. The agents do more of the typing every month; judging what's safe
-to run, and when, is the part that stays with the engineer.
+The split isn't about effort. An agent can write a migration faster than I can. It can't know whether the business can
+afford the lock it takes
+([D1](https://github.com/coursecorrectfyi/backend-public/blob/main/docs/search-decisions.md#d1-halfvec-before-the-search-work)),
+or whether "the tests pass" means anything yet
+([chunk-boundary tests that never saw a boundary](https://github.com/coursecorrectfyi/frontend-public/blob/main/docs/testing.md#mutation-check)).
+That judgement is the job now.
 
 ## Context: what an agent knows when it starts
 
