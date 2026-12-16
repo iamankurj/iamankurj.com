@@ -42,10 +42,10 @@ npm run build   # must pass before pushing: it builds every page
 ### Writing and publishing
 
 - **New articles start with `draft: true`.** Commit as "Draft: <title>", then "Publish: <title>" when Ankur approves.
-- **Every claim must be true and checkable.** Facts about CourseCorrect come from its code and docs
-  (`~/workspace/coursecorrect.fyi/backend-public/docs/`, `ops/trackers/`), with real numbers and dates.
-- **Career claims match the résumé** (`~/workspace/coursecorrect.fyi/ops/.scratch/resume/resume-traditional.md`)
-  and the experience page.
+- **Every claim must be true and checkable.** Facts about CourseCorrect come from its public code and docs
+  (the `backend-public` and `frontend-public` repos), with real numbers and dates.
+- **Career claims match Ankur's current résumé** and the experience page. The résumé is private and not in this
+  repo; if your context doesn't say where it is, ask Ankur.
 - Never mention confidential client or contract work beyond what the résumé says.
 - On-site links are root-relative paths (`/tech/projects/coursecorrect`), never `.md` file paths (`docs/content.md`).
   A single `~` renders as text.
