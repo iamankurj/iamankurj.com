@@ -1,10 +1,10 @@
 ---
 title: "How I Build with AI Agents"
 summary: "CourseCorrect was built by one engineer working with AI coding agents. What I own, what the agents do, and the setup that lets me trust code I didn't type: layered context files, trackers, tests that must be able to fail, and a human on every production action. With the files and settings, so you can copy what's useful."
-publishedAt: "2026-12-14"
+publishedAt: "2026-12-16"
 tags: ["engineering", "ai", "ai-agents", "testing"]
 project: "coursecorrect"
-draft: true
+draft: false
 ---
 
 [CourseCorrect](https://coursecorrect.fyi) is a live course-discovery product: ~74,000 courses, hybrid search, an AI
