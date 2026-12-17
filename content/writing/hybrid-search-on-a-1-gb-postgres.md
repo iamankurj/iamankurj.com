@@ -15,7 +15,7 @@ catalogue could offer.
 
 So I rebuilt it as hybrid search (keyword and meaning), with typo correction and a fairer rating sort, inside the same
 Postgres that runs on a free-tier VM with **1 GB of RAM**. This post covers the design: what needed to change, the
-constraints, how a search works now, and what the sandbox taught me along the way. Part 2 will cover tuning it on
+constraints, how a search works now, and the Postgres surprises I found along the way. Part 2 will cover tuning it on
 real data.
 
 ## What needed to change
@@ -41,8 +41,8 @@ was only used to re-rank the keyword matches, with a fixed blend of two scores o
   rows isn't slow once; it's slow for everyone searching at that moment.
 - **Tests run the real SQL** on [PGlite](https://pglite.dev) (Postgres compiled to WebAssembly, with pgvector), so
   whatever I build has to run there too.
-- **No production data in the sandbox** where it was built. Decisions that depend on real data are marked as such and
-  have a measurement that will settle them.
+- **Built against a test catalogue first.** Decisions that depend on real data are marked as such and have a
+  measurement that will settle them.
 
 ## How a search works now
 
@@ -125,7 +125,7 @@ rating becomes 4.51; a 4.8 from 20,000 stays 4.80. It stays on the 0–5 scale, 
 weighted rating breaks ties in relevance order. The prior of 4.5 and 50 is a starting value; part 2 sets it from the
 catalogue's real distribution.
 
-## What the sandbox taught me
+## Where Postgres surprised me
 
 Some of the most useful work was finding where Postgres doesn't behave the way you'd assume:
 
