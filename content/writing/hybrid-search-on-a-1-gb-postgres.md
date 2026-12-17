@@ -1,10 +1,10 @@
 ---
 title: "Hybrid Search on a 1 GB Postgres: the Design"
 summary: "How CourseCorrect's search finds courses by meaning and by keyword, corrects typos and ranks ratings fairly, inside one Postgres on a free-tier VM, with the cost of every search bounded. Part 1: the design, before tuning."
-publishedAt: "2026-12-14"
+publishedAt: "2026-12-16"
 tags: ["engineering", "search", "postgres", "ai"]
 project: "coursecorrect"
-draft: true
+draft: false
 ---
 
 [CourseCorrect](https://coursecorrect.fyi) helps people find courses in a catalogue of ~74,000, from Coursera, edX,
