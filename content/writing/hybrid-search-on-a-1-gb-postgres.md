@@ -8,28 +8,27 @@ draft: true
 ---
 
 [CourseCorrect](https://coursecorrect.fyi) helps people find courses in a catalogue of ~74,000, from Coursera, edX,
-Udemy and others. Search is the product's front door, and until November 2026 it had a serious problem: **it returned
-nothing for the questions people actually type.** "learn to build websites" found no results. Neither did "how to make
-a website", or "best python course for data analysis beginners".
+Udemy and others. Search is the product's front door. The first version worked well for short topic searches like
+"python" or "project management", but people increasingly type questions, the way they'd ask a chatbot: "switch
+careers into data analytics", "AI for product managers". For those, it returned fewer and weaker results than the
+catalogue could offer.
 
-I rebuilt it as hybrid search (keyword and meaning), with typo correction and a fairer rating sort, inside the same
-Postgres that runs on a free-tier VM with **1 GB of RAM**. This post covers the design: what was wrong, the
-constraints, how a search works now, and what the sandbox taught me along the way.
+So I rebuilt it as hybrid search (keyword and meaning), with typo correction and a fairer rating sort, inside the same
+Postgres that runs on a free-tier VM with **1 GB of RAM**. This post covers the design: what needed to change, the
+constraints, how a search works now, and what the sandbox taught me along the way. Part 2 will cover tuning it on
+real data.
 
-**Where it stands.** The new search has been live since 2026-11-24 **on its default settings.** It hasn't been tuned
-on production data yet: the evaluation harness that will measure it is built but hasn't run, and the new search
-hasn't been benchmarked on the VM. Those results will be part 2. Everything here is the design and the reasons for it.
-
-## What was wrong
+## What needed to change
 
 The old search matched keywords only, and **every word had to match.** The query's embedding (a vector of its meaning)
 was only used to re-rank the keyword matches, with a fixed blend of two scores on different scales (0.6 × text rank +
-0.4 × vector similarity). That caused most of the problems:
+0.4 × vector similarity). That caused some serious problems:
 
-- **Natural questions found nothing.** No course contains every word of "best python course for data analysis
-  beginners", so the result was empty, although the catalogue has dozens of good answers.
-- **No typo tolerance.** "phyton" found nothing.
-- **The rating sort rewarded luck.** A course rated 5.0 by one person ranked above one rated 4.8 by 20,000.
+- **The longer the question, the fewer the matches.** Every word except stop words ("to", "for") had to appear in a
+  course's text, including words like "best" and "course". For "switch careers into data analytics", a course like
+  "Becoming a Data Analyst" could only match if its description happened to use "switch" and "careers".
+- **No typo tolerance.** A misspelt word only matched courses with the same misspelling.
+- **The rating sort used the raw average.** A course rated 5.0 by one person ranked above one rated 4.8 by 20,000.
 - **The cost grew with the number of matches.** Every keyword match got a vector distance, read from disk. A broad
   word like "python" meant thousands of extra reads. (The [first post](/writing/running-an-ai-product-on-13-a-month)
   covers how that showed up in the database benchmark.)
@@ -132,8 +131,8 @@ Some of the most useful work was finding where Postgres doesn't behave the way y
 
 - **`ts_rank` has no notion of word rarity.** Postgres's text ranking counts occurrences; it doesn't know "beginners"
   is common and "python" isn't. In an any-word query, a course repeating "best course for beginners" outranked "Python
-  for Data Analysis" (0.358 vs 0.314). Hence ranking the any-word tier by how many query words match first, and the
-  list of generic words.
+  for Data Analysis" (0.358 vs 0.314). So the any-word tier first ranks courses by how many of the query's words they
+  contain, and words like "best" and "course" are left out of matching.
 - **pgvector's `hnsw.ef_search` silently caps results.** Asked for 50 neighbours, the index returned 40, the default
   `ef_search`. The search raises it to at least the number of candidates it asks for.
 - **A rare filter can starve an HNSW search.** The index finds the nearest neighbours first and filters after, so
@@ -168,8 +167,11 @@ RUM) is a possible step before a separate engine, now that the database is self-
 
 ## How it will be measured
 
-"Is search better?" needs more than a few hand-picked queries. The evaluation harness is built; it hasn't run on the
-real catalogue yet:
+The new search has been live since 2026-11-24 on its default settings. It hasn't been tuned on production data yet,
+and it hasn't been benchmarked on the VM. That's part 2.
+
+"Is search better?" needs more than a few hand-picked queries. The evaluation harness for it is built, but hasn't run
+on the real catalogue yet:
 
 - **Golden queries** of different kinds: short topics, natural-language questions, typos, filters, broad queries and
   nonsense that should find nothing.
@@ -192,16 +194,16 @@ latency without knowing what anyone searched for.
 ## A quick live check
 
 Until the evaluation runs, here's what anyone can reproduce on [coursecorrect.fyi](https://coursecorrect.fyi) today
-(checked 2026-12-14, top results):
+(checked 2026-12-16, top results):
 
-| Query | Old search (from the decision record) | Now |
-|---|---|---|
-| best python course for data analysis beginners | nothing | Python data-analysis courses ("Python Data Course: Python for Data Analysis & Visualization", "Data Analysis with Pandas and Python") |
-| learn to build websites | nothing | Web development and website-building courses |
-| how to make a website | nothing | WordPress and HTML/CSS website courses |
-| phtyon / machin learning / kubernets | no typo correction | Corrected to python / machine learning / kubernetes, with matching courses |
-| qwxzv blorp | nothing | nothing, as intended |
-| python, sorted by rating | a 5.0 from one rating above a 4.8 from 20,000 | 4.9 from ~97,000 ratings first, then 4.8s with thousands each |
+| Query | Top results now |
+|---|---|
+| switch careers into data analytics | "Becoming a Data Analyst", data analytics certificates and programmes |
+| AI for product managers | "Generative AI for Product Managers Specialization", "AI Product Management: The Complete Handbook" |
+| prompt engineering for beginners | "ChatGPT Prompt Engineering for Beginners", "A Beginner's Guide to Prompt Engineering with ChatGPT" |
+| phtyon / machin learning / kubernets | corrected to python / machine learning / kubernetes, with matching courses |
+| qwxzv blorp | nothing, as intended |
+| python, sorted by rating | 4.9 from ~97,000 ratings first, then 4.8s with thousands of ratings each |
 
 And one weak spot: **"pyhton basics" isn't corrected**, because two courses in the catalogue misspell "python" that
 way, so it counts as a real word. The results are a mix: two Python introductions, but also "Docker Basics" and
